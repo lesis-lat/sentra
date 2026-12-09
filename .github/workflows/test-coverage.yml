@@ -3,6 +3,9 @@ name: Test Coverage
 on:
   workflow_call:
 
+permissions:
+  contents: read
+
 jobs:
   coverage:
     runs-on: ubuntu-latest
@@ -19,6 +22,8 @@ jobs:
 
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       - name: Install modules
         run: cpanm -n --installdeps .

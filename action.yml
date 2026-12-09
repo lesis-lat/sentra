@@ -30,7 +30,7 @@ runs:
   steps:
     - name: Run sentra
       run: |
-        docker run ghcr.io/instriq/sentra/sentra:latest \
+        docker run ghcr.io/lesis-lat/sentra:latest \
           --org ${{ inputs.org }} \
           --token ${{ inputs.token }} \
           ${{ inputs.dependency == 'true' && '--dependency' || '' }} \
